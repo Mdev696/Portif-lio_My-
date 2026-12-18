@@ -1,189 +1,408 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Portfólio Max | TI</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Max Ferreira da Silva — Desenvolvedor Full Stack e Analista de Dados</title>
+    <meta name="description"
+        content="Portfólio de Max Ferreira da Silva, desenvolvedor Full Stack e analista de dados no Rio de Janeiro. Aberto a novas oportunidades. Projetos com HTML, CSS, JavaScript, SQL e Supabase.">
+    <meta property="og:title" content="Max Ferreira da Silva — Desenvolvedor Full Stack e Analista de Dados">
+    <meta property="og:description" content="Projetos, experiência e formação. Aberto a novas oportunidades.">
+    <meta property="og:type" content="website">
+    <script>try { var t = localStorage.getItem('tema'); if (t) document.documentElement.dataset.tema = t } catch (e) { }</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <meta name="description" content="Portfólio profissional de TI — desenvolvedor, administrador de sistemas, etc.">
-
 </head>
 
-<body>
-    <div class="site">
+<body class="travado">
 
-        <!-- Header -->
-        <header>
-            <a class="brand" href="#">
-                <div class="logo">DEV</div>
-                <div>
-                    <div style="font-weight:800">Max</div>
-                    <div style="font-size:13px;color:var(--muted)">Desenvolvedor / Analista de Sistemas</div>
-                </div>
-            </a>
-
-            <nav aria-label="menu">
-                <a href="#projetos">Projetos</a>
-                <a href="#sobre">Sobre</a>
-                <a href="#contato">Contato</a>
-            </nav>
-        </header>
-
-        <!-- Hero -->
-        <section class="hero" aria-labelledby="hero-title">
-            <div class="hero-left">
-                <h1 id="hero-title">Olá eu sou <span style="color:var(--accent)">Max</span><br><small
-                        style="font-weight:600;color:var(--muted)">Desenvolvedor front-end / DevOps / Redes de Computadores</small></h1>
-                <p class="lead">Crio aplicações seguras — front-end moderno, back-end e
-                    processos automatizados.</p>
-                <div class="cta-row">
-                    <a class="btn" href="#contato">Solicitar Orçamento</a>
-                    <a class="btn-ghost" href="#projetos">Ver Projetos</a>
-                    <a class="btn-ghost" href="Curriculo.pdf" download>Baixar CV</a>
-                </div>
+    <div id="entrada" role="dialog" aria-modal="true" aria-labelledby="entTitulo">
+        <div class="ent-grade" aria-hidden="true"></div>
+        <div class="ent-caixa">
+            <p class="ent-tag" aria-hidden="true">PRESS START</p>
+            <h1 id="entTitulo">Max Ferreira da Silva</h1>
+            <p class="ent-sub">Desenvolvedor Full Stack e Analista de Dados</p>
+            <div class="ent-menu" id="entMenu">
+                <button class="jogo" id="btnPerfil" type="button"><span class="seta" aria-hidden="true">▶</span>Veja o
+                    meu perfil</button>
+                <button class="jogo alt" id="btnAdm" type="button"><span class="seta"
+                        aria-hidden="true">▶</span>ADM</button>
             </div>
-
-            <aside class="hero-right" aria-label="contato rápido">
-                <div class="avatar" title="Foto/Avatar"><img src="IMG/FOTO.jpg" alt=""></div>
-                <div style="font-weight:700;margin-bottom:6px">Max Ferreira Da Silva</div>
-                <div style="color:var(--muted);font-size:14px;margin-bottom:8px">PJ • CLT</div>
-                <a class="btn" href="https://wa.me/5521997688990?text=Olá%20Estou%20interessado%20em%20seus%20serviços"
-                    target="_blank" rel="noopener">💬 WhatsApp</a>
-                <div style="margin-top:10px;color:var(--muted);font-size:13px">📧 <a href="mailto:aubras@aubras.com.br"
-                        style="color:inherit;text-decoration:underline">maxferreira.dsilva@gmail.com</a></div>
-            </aside>
-        </section>
-
-        <!-- Skills -->
-        <section id="sobre" aria-labelledby="sobre-title">
-            <h2 class="section-title" id="sobre-title">Sobre / Skills</h2>
-            <p class="lead">Pratico, aprendo e faço aquilo que está ao meu alcance para agradar o cliente</p>
-            <div class="skills" style="margin-top:10px">
-                <div class="skill">JavaScript / Node.js</div>
-                <div class="skill">React / GIT</div>
-                <div class="skill">HTML / CSS</div>
-                <div class="skill">Python / SQL</div>
-
+            <div class="ent-nome" id="entNomeBox">
+                <label for="entNome">Seu nome ou empresa (opcional)</label>
+                <input id="entNome" type="text" maxlength="80" autocomplete="organization">
+                <p class="ent-aviso">Ao entrar no perfil, registro a data, o tipo de aparelho e o nome que você
+                    informar, só para saber quem visitou o portfólio.</p>
             </div>
-        </section>
-
-        <!-- Projects -->
-        <section id="projetos" aria-labelledby="projetos-title">
-            <h2 class="section-title" id="projetos-title">Projetos Recentes</h2>
-            <div class="grid" style="margin-top:12px">
-
-                <!-- Projeto 1 -->
-                <article class="card" aria-labelledby="p1">
-                    <img src="IMG/aubras.png" alt="Projeto 1 preview">
-                    <h3 id="p1">Homepage de uma empresa de auditoria</h3>
-                    <p>Homepage de auditoria, cliente pediu para criar uma frente mostrando os serviços aplicados em
-                        sua empresa 
-                    </p>
-                    <div class="tags">
-                        <span class="tag">Html</span>
-                        <span class="tag">JavaScript</span>
-                        <span class="tag">css</span>
-                    </div>
-
-                </article>
-
-                <!-- Projeto 2 -->
-                <article class="card" aria-labelledby="p2">
-                    <img src="IMG/automacao.png" alt="Projeto 2 preview">
-                    <h3 id="p2">Automação para testar elementos de Rede Telecom</h3>
-                    <p>Automação ara testar elementos de Rede Telecom. Rede Móvel, Fixa e Anel comutado
-                    </p>
-                    <div class="tags">
-                        <span class="tag">SQL Lite</span>
-                        <span class="tag">Python</span>
-                        <span class="tag">Html</span>
-                    </div>
-
-                </article>
-
-                <!-- Projeto 3 -->
-                <article class="card" aria-labelledby="p3">
-                    <img src="IMG/Cadastro.png" alt="Projeto 3 preview">
-                    <h3 id="p3">Sistema de Cadastro</h3>
-                    <p>Cadastro de casos de uma operação</p>
-                    <div class="tags">
-                        <span class="tag">JavaScript</span>
-                        <span class="tag">Html</span>
-                        <span class="tag">Css</span>
-                    </div>
-
-                </article>
-
-                <article class="card" aria-labelledby="p4">
-                    <img src="IMG/agrofruti.png" alt="Projeto 4 preview">
-                    <h3 id="p4">Sistema de Cadastro</h3>
-                    <p>Cadastro de estoque online</p>
-                    <div class="tags">
-                        <span class="tag">JavaScript</span>
-                        <span class="tag">Html</span>
-                        <span class="tag">Css</span>
-                    </div>
-
-                </article>
-
-            </div>
-        </section>
-
-        <!-- Contact -->
-        <section id="contato" aria-labelledby="contato-title">
-            <h2 class="section-title" id="contato-title">Fale comigo</h2>
-            <div style="display:flex;gap:18px;flex-wrap:wrap">
-                <form class="contact" id="contactForm" style="flex:1;min-width:260px">
-                    <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
-                    <input type="email" id="email" name="email" placeholder="Seu e-mail" required>
-                    <select id="servico" name="servico" required>
-                        <option value="">Selecione o serviço</option>
-                        <option>Desenvolvimento Web</option>
-                        <option>Automação</option>
-                        <option>Frameworks</option>
-                    </select>
-                    <textarea id="mensagem" name="mensagem" rows="5" placeholder="Mensagem"></textarea>
-                    <div style="display:flex;gap:8px;align-items:center">
-                        <button type="submit">Enviar</button>
-                        <a class="btn-ghost"
-                            href="https://wa.me/5521997688990?text=Olá%2C%20gostaria%20de%20um%20orçamento"
-                            target="_blank">💬 WhatsApp</a>
-                    </div>
-                </form>
-
-                <aside style="min-width:220px;color:var(--muted);">
-                    <h3 style="margin-bottom:8px">Contato rápido</h3>
-                    <p>📧 <a href="mailto:aubras@aubras.com.br"
-                            style="color:inherit;text-decoration:underline">infortech022@gmail.com</a></p>
-                    <p><a href="https://github.com/Mdev696" target="_blank">🐙 GitHub</a></p>
-                    <p>📱 <a href="https://wa.me/5521972413870" target="_blank"
-                            style="color:inherit;text-decoration:underline">21972413870 (WhatsApp)</a></p>
-                    <p style="margin-top:12px">📍 Rio de Janeiro, RJ</p>
-                </aside>
-            </div>
-        </section>
-
-        <footer>© <span id="year"></span> Max Ferreira da Silva — Portfólio de TI</footer>
+            <form class="ent-login" id="entLogin" hidden>
+                <label for="entEmail">E-mail do administrador</label><input id="entEmail" type="email"
+                    autocomplete="username" required>
+                <label for="entSenha">Senha</label><input id="entSenha" type="password" autocomplete="current-password"
+                    required>
+                <div class="linhabtn"><button class="btn pri" type="submit">Entrar</button><button class="btn"
+                        id="entVoltar" type="button">Voltar</button></div>
+                <p class="msg" id="entMsg" role="status"></p>
+            </form>
+        </div>
     </div>
 
-    <script>
-        // Atualiza ano do footer
-        document.getElementById('year').textContent = new Date().getFullYear();
+    <aside class="side">
+        <div class="foto">
+            <img id="fotoImg" alt="Foto de Max Ferreira da Silva" width="132" height="132" hidden>
+            <span id="fotoIni" aria-hidden="true">MF</span>
+        </div>
+        <h1>Max Ferreira da Silva</h1>
+        <p class="papel">Desenvolvedor Full Stack e Analista de Dados</p>
+        <p class="aberto"><span class="ponto" aria-hidden="true"></span>Aberto a novas oportunidades</p>
+        <div class="redes">
+            <a href="https://github.com/SEU_USUARIO" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/maxferreiradasilva/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <nav class="nav" aria-label="Seções do portfólio">
+            <a href="#quem-sou-eu">Quem sou eu</a>
+            <a href="#formacao">Formação acadêmica</a>
+            <a href="#experiencia">Experiência</a>
+            <a href="#idiomas">Idiomas</a>
+            <a href="#projetos">Projetos</a>
+        </nav>
+        <div class="admbar" hidden><a class="btn pri" href="#admin">Painel ADM</a><button class="btn" id="btnSair"
+                type="button">Sair</button></div>
+        <div class="temas" role="group" aria-label="Cores do painel">
+            <button type="button" data-t="escuro" title="Escuro com ciano" aria-label="Tema escuro com ciano"></button>
+            <button type="button" data-t="roxo" title="Escuro com roxo" aria-label="Tema escuro com roxo"></button>
+            <button type="button" data-t="verde" title="Escuro com verde" aria-label="Tema escuro com verde"></button>
+            <button type="button" data-t="claro" title="Claro" aria-label="Tema claro"></button>
+        </div>
+        <a class="mail" href="mailto:maxferreira.dsilva@gmail.com">maxferreira.dsilva@gmail.com</a>
+    </aside>
 
-        // Simples handler do form: abre WhatsApp com mensagem formatada
-        document.getElementById('contactForm').addEventListener('submit', function (e) {
-            e.preventDefault();
-            const nome = encodeURIComponent(document.getElementById('nome').value || 'Contato');
-            const email = encodeURIComponent(document.getElementById('email').value || '');
-            const servico = encodeURIComponent(document.getElementById('servico').value || '');
-            const msg = encodeURIComponent(document.getElementById('mensagem').value || '');
-            const numero = '5521972413870'; // ajuste
-            const texto = `Olá%20meu%20nome%20é%20${nome}.%0AEmail:%20${email}%0AServiço:%20${servico}%0AMensagem:%20${msg}`;
-            const url = `https://wa.me/${numero}?text=${texto}`;
-            window.open(url, '_blank');
-        });
-    </script>
+    <main>
+        <div class="wrap">
+
+            <section id="quem-sou-eu">
+                <h2><span class="pr" aria-hidden="true">&gt;</span>Quem sou eu</h2>
+                <div class="bento">
+                    <div class="vidro destaque c6">
+                        <p class="aberto"><span class="ponto" aria-hidden="true"></span>Aberto a novas oportunidades</p>
+                        <h3>Desenvolvedor Full Stack e Analista de Dados</h3>
+                        <p>Hoje atuo como técnico de telecom corporativo e busco minha próxima vaga em desenvolvimento
+                            Full Stack, análise de dados com SQL ou front-end. Posso começar a conversar quando você
+                            quiser.</p>
+                        <div class="acoes">
+                            <a class="btn pri" href="mailto:maxferreira.dsilva@gmail.com">Enviar e-mail</a>
+                            <a class="btn" href="Max_Ferreira_da_Silva_Curriculo.docx" download>Baixar currículo</a>
+                            <a class="btn" href="#projetos">Ver projetos</a>
+                        </div>
+                    </div>
+
+                    <div class="vidro term c3">
+                        <div class="barra" aria-hidden="true"><i></i><i></i><i></i></div>
+                        <div class="corpo" id="term" role="img"
+                            aria-label="Terminal: Max Ferreira da Silva, Desenvolvedor Full Stack e Analista de Dados, Rio de Janeiro">
+                        </div>
+                    </div>
+                    <div class="vidro c3">
+                        <p>Sou desenvolvedor Full Stack e analista de dados em consolidação, graduado em Redes de
+                            Computadores e cursando Ciência da Computação, com previsão de conclusão em 2027.</p>
+                        <p style="margin-top:12px">Construo aplicações web com HTML, CSS, JavaScript e Supabase e
+                            trabalho com SQL e modelagem de dados relacionais e não relacionais. Também desenvolvo
+                            automações em Python rodando em máquina virtual e aprendi TypeScript e Node.js.</p>
+                        <p style="margin-top:12px">Minha base em infraestrutura e telecomunicações me ajuda a pensar no
+                            sistema inteiro, do banco de dados à interface.</p>
+                    </div>
+
+                    <div class="vidro c3">
+                        <h3>Full Stack com Supabase</h3>
+                        <p class="sub">Quatro projetos no ar, do banco de dados à interface: Lista de Presença,
+                            Agrofrut, Wuool Nerd e Bloco de Notas Online.</p>
+                    </div>
+                    <div class="vidro c3">
+                        <h3>Dados e SQL</h3>
+                        <p class="sub">Consultas SQL, modelagem relacional e não relacional e Microsoft SQL Server.
+                            Estágio como analista de dados SQL em 2026.</p>
+                    </div>
+                    <div class="vidro c3">
+                        <h3>Automação</h3>
+                        <p class="sub">Scripts em Python rodando em máquina virtual, além de TypeScript e Node.js.</p>
+                    </div>
+                    <div class="vidro c3">
+                        <h3>Infraestrutura e telecom</h3>
+                        <p class="sub">Desde 2017 em redes, fibra óptica (GPON), suporte técnico, Docker e Active
+                            Directory.</p>
+                    </div>
+
+                    <div class="vidro c6">
+                        <div class="grupo">
+                            <h3>Linguagens e web</h3>
+                            <ul class="chips">
+                                <li>HTML5</li>
+                                <li>CSS3</li>
+                                <li>JavaScript</li>
+                                <li>TypeScript</li>
+                                <li>Node.js</li>
+                                <li>SQL</li>
+                                <li>Python</li>
+                                <li>Java (básico)</li>
+                                <li>PHP (básico)</li>
+                            </ul>
+                        </div>
+                        <div class="grupo">
+                            <h3>Bancos de dados e ferramentas</h3>
+                            <ul class="chips">
+                                <li>Supabase</li>
+                                <li>Microsoft SQL Server</li>
+                                <li>Docker</li>
+                                <li>Máquinas virtuais</li>
+                                <li>Figma</li>
+                                <li>Vercel</li>
+                                <li>Active Directory</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="formacao">
+                <h2><span class="pr" aria-hidden="true">&gt;</span>Formação acadêmica</h2>
+                <div class="bento">
+                    <div class="vidro c2">
+                        <h3>Ciência da Computação</h3>
+                        <p class="sub">Bacharelado, Universidade Estácio de Sá</p>
+                        <p class="dest">Em andamento, previsão 2027</p>
+                    </div>
+                    <div class="vidro c2">
+                        <h3>Redes de Computadores</h3>
+                        <p class="sub">Graduação, Universidade Estácio de Sá</p>
+                        <p class="dest">Concluído em 2021</p>
+                    </div>
+                    <div class="vidro c2">
+                        <h3>Telecomunicações</h3>
+                        <p class="sub">Curso técnico, Escola Electra</p>
+                        <p class="dest">Concluído em 2017</p>
+                    </div>
+                </div>
+                <h3 class="t2">Cursos e certificações</h3>
+                <div class="certs" id="certs">
+                    <div class="vidro">
+                        <h3>ChatGPT Work: organização de dados e produtividade com IA</h3>
+                        <p class="sub">Alura, 6 horas, nov/2026</p><a
+                            href="https://cursos.alura.com.br/certificate/d28cea21-cf43-41bb-b65e-7112ea4acf3d"
+                            target="_blank" rel="noopener">Ver certificado</a>
+                    </div>
+                    <div class="vidro">
+                        <h3>Praticando Java: Orientação a Objetos com classes, atributos e métodos</h3>
+                        <p class="sub">Alura, 4 horas, out/2026</p><a
+                            href="https://cursos.alura.com.br/certificate/0813ea75-4019-4177-8551-e86c5b7cf890"
+                            target="_blank" rel="noopener">Ver certificado</a>
+                    </div>
+                    <div class="vidro">
+                        <h3>Python para Dados: primeiros passos</h3>
+                        <p class="sub">Alura, 10 horas, out/2026</p><a
+                            href="https://cursos.alura.com.br/certificate/fc1c0d60-0f2e-4681-ab0a-c3f7f02d24f6"
+                            target="_blank" rel="noopener">Ver certificado</a>
+                    </div>
+                    <div class="vidro">
+                        <h3>Product Design: métricas de produto</h3>
+                        <p class="sub">Alura, 6 horas, set/2026</p><a
+                            href="https://cursos.alura.com.br/certificate/99691b36-2ef9-4f41-8c69-c7e01ae0c424"
+                            target="_blank" rel="noopener">Ver certificado</a>
+                    </div>
+                    <div class="vidro">
+                        <h3>Trabalhando com dados: fundamentos da análise de dados</h3>
+                        <p class="sub">Alura, 6 horas, set/2026</p><a
+                            href="https://cursos.alura.com.br/certificate/95794b52-56d2-4565-a099-dd6444e2cb5a"
+                            target="_blank" rel="noopener">Ver certificado</a>
+                    </div>
+                    <div class="vidro">
+                        <h3>HTML e CSS: o início (com 5 projetos)</h3>
+                        <p class="sub">Udemy, abr/2023</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="experiencia">
+                <h2><span class="pr" aria-hidden="true">&gt;</span>Experiência</h2>
+                <ol class="linha">
+                    <li class="vidro atual"><span class="per">Atualmente</span>
+                        <h3>Técnico de Telecom Corporativo</h3>
+                        <p class="sub">Atualmente atuo como técnico de telecom corporativo e estou aberto a novas
+                            ofertas de trabalho.</p>
+                    </li>
+                    <li class="vidro"><span class="per">07/2026 a 09/2026</span>
+                        <h3>Estagiário Analista de Dados SQL</h3>
+                        <p class="sub">Grupo Ammarhes</p>
+                        <ul>
+                            <li>Manipulação, processamento, modelagem e automação de dados relacionais e não relacionais
+                                em ambiente corporativo.</li>
+                            <li>Construção de consultas SQL para extração de relatórios e apoio à tomada de decisão.
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="vidro"><span class="per">04/2026 a 07/2026</span>
+                        <h3>Estagiário Desenvolvedor</h3>
+                        <p class="sub">ADDAF</p>
+                        <ul>
+                            <li>Criação, manutenção e otimização de websites institucionais.</li>
+                            <li>Gerenciamento de contêineres com Docker e administração de Active Directory.</li>
+                        </ul>
+                    </li>
+                    <li class="vidro"><span class="per">12/2021 a 06/2026</span>
+                        <h3>Assistente Técnico</h3>
+                        <p class="sub">Telefônica Vivo</p>
+                        <ul>
+                            <li>Suporte técnico de infraestrutura de redes, hardware e tarefas administrativas.</li>
+                            <li>Atendimento a sistemas corporativos e criação de automações web para otimizar as
+                                métricas do time.</li>
+                        </ul>
+                    </li>
+                    <li class="vidro"><span class="per">06/2024 a 06/2025</span>
+                        <h3>Analista de Suporte Técnico (PJ)</h3>
+                        <p class="sub">GMUD Tecnologia, cliente Itaú</p>
+                        <ul>
+                            <li>Instalação e suporte de softwares e sistemas operacionais, e administração de
+                                infraestrutura em nuvem.</li>
+                        </ul>
+                    </li>
+                    <li class="vidro"><span class="per">11/2017 a 12/2021</span>
+                        <h3>Auxiliar de Instalação</h3>
+                        <p class="sub">Telefônica Vivo</p>
+                        <ul>
+                            <li>Instalação e manutenção de serviços de telecomunicações em fibra óptica (GPON).</li>
+                        </ul>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="idiomas">
+                <h2><span class="pr" aria-hidden="true">&gt;</span>Idiomas</h2>
+                <div class="bento">
+                    <div class="vidro c3">
+                        <h3>Inglês</h3>
+                        <p class="sub">Avançado, com conversação (Speak&amp;Habla, concluído em dez/2024)</p>
+                        <div class="nivel" role="img" aria-label="Nível avançado: 4 de 5"><i class="f"></i><i
+                                class="f"></i><i class="f"></i><i class="f"></i><i></i></div>
+                    </div>
+                    <div class="vidro c3">
+                        <h3>Espanhol</h3>
+                        <p class="sub">Básico</p>
+                        <div class="nivel" role="img" aria-label="Nível básico: 2 de 5"><i class="f"></i><i
+                                class="f"></i><i></i><i></i><i></i></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="projetos">
+                <h2><span class="pr" aria-hidden="true">&gt;</span>Projetos</h2>
+                <p class="sub" style="margin:-10px 0 18px">Em cada projeto, o botão "Ver código" mostra o código-fonte.
+                    Chaves de API e endereços de hospedagem ficam ocultos.</p>
+                <div class="cartoes" id="cartoes"></div>
+                <p class="msg-proj" id="projMsg" role="status"></p>
+            </section>
+
+            <section id="admin" hidden>
+                <h2><span class="pr" aria-hidden="true">&gt;</span>Painel ADM</h2>
+                <div class="vidro">
+
+                    <div class="bloco">
+                        <h3>1. Quem visitou</h3>
+                        <p class="msg" id="admStatus"></p>
+                        <p class="resumo" id="visResumo"></p>
+                        <div class="linhabtn"><button class="btn" id="visAtualizar" type="button">Atualizar</button>
+                        </div>
+                        <div class="tabela">
+                            <table id="visTabela">
+                                <thead>
+                                    <tr>
+                                        <th>Quando</th>
+                                        <th>Quem</th>
+                                        <th>Aparelho</th>
+                                        <th>Fuso horário</th>
+                                        <th>Veio de</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bloco">
+                        <h3>2. Foto de perfil</h3>
+                        <label for="admFoto">Escolher foto</label><input id="admFoto" type="file" accept="image/*">
+                        <div class="linhabtn"><button class="btn pri" id="admFotoSalvar" type="button" disabled>Salvar
+                                foto</button></div>
+                        <p class="msg" id="admFotoMsg">A foto escolhida aparece na hora no menu lateral. Clique em
+                            "Salvar foto" para publicar.</p>
+                    </div>
+
+                    <div class="bloco">
+                        <h3>3. Cursos e certificações</h3>
+                        <label for="cTitulo">Nome do curso</label><input id="cTitulo" type="text">
+                        <label for="cInst">Instituição</label><input id="cInst" type="text" placeholder="Alura">
+                        <label for="cDet">Carga horária e data</label><input id="cDet" type="text"
+                            placeholder="8 horas, dez/2026">
+                        <label for="cLink">Link do certificado (opcional)</label><input id="cLink" type="url"
+                            placeholder="https://">
+                        <label for="cArq">Ou anexe o certificado (imagem ou PDF)</label><input id="cArq" type="file"
+                            accept="image/*,application/pdf">
+                        <div class="linhabtn"><button class="btn pri" id="cAdd" type="button" disabled>Adicionar
+                                curso</button></div>
+                        <p class="msg" id="cMsg"></p>
+                        <div id="admCursos" class="lista"></div>
+                    </div>
+
+                    <div class="bloco">
+                        <h3>4. Projetos e código</h3>
+                        <p class="sub">Você também pode anexar o .zip direto no card do projeto, na seção Projetos. Para
+                            criar um projeto novo, preencha abaixo. Depois anexe o .zip (baixado do GitHub ou a pasta do
+                            VS Code compactada). Chaves, URLs do Supabase e endereços de hospedagem são ocultados no seu
+                            navegador, antes de qualquer salvamento.</p>
+                        <label for="pTitulo">Novo projeto: nome</label><input id="pTitulo" type="text">
+                        <label for="pDesc">Descrição</label><input id="pDesc" type="text">
+                        <label for="pTec">Tecnologias (separadas por vírgula)</label><input id="pTec" type="text"
+                            placeholder="HTML, CSS, JavaScript, Supabase">
+                        <label for="pUrl">Link do projeto online (opcional)</label><input id="pUrl" type="url"
+                            placeholder="https://">
+                        <div class="linhabtn"><button class="btn" id="pAdd" type="button" disabled>Criar
+                                projeto</button></div>
+                        <p class="msg" id="pMsg"></p>
+                        <label for="admProj">Projeto que receberá o código</label><select id="admProj"></select>
+                        <label for="admArq">Arquivo .zip</label><input id="admArq" type="file"
+                            accept=".zip,application/zip">
+                        <div class="linhabtn">
+                            <button class="btn pri" id="admLer" type="button">Ler zip</button>
+                            <button class="btn" id="admPrev" type="button" disabled>Pré-visualizar</button>
+                            <button class="btn" id="admSalvar" type="button" disabled>Salvar no portfólio</button>
+                        </div>
+                        <p class="msg" id="admResumo"></p>
+                    </div>
+
+                </div>
+            </section>
+
+            <footer><span>© 2026 Max Ferreira da Silva</span><a href="#" id="voltarInicio">Tela inicial</a></footer>
+        </div>
+    </main>
+
+    <dialog id="visor" aria-labelledby="visorTitulo">
+        <div class="vtopo">
+            <h3 id="visorTitulo"></h3><span class="aviso">Chaves de API e endereços de hospedagem estão
+                ocultos</span><button class="btn" id="visorFechar" type="button">Fechar</button>
+        </div>
+        <div class="vcorpo">
+            <div class="vlista" id="visorLista"></div>
+            <pre class="vcodigo" id="visorCodigo" tabindex="0"></pre>
+        </div>
+    </dialog>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
 </body>
 
 </html>
