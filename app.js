@@ -24,17 +24,22 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 }), { rootMargin: '-40% 0px -55% 0px' });
 document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
 
-/* ===== terminal ===== */
-(async () => {
-    const T = $('#term'), cur = el('span', 'cursor'), sleep = ms => new Promise(r => setTimeout(r, ms));
-    const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const linhas = [['$ whoami', 'cmd'], ['max ferreira da silva', 'out'], ['$ cat funcao.txt', 'cmd'], ['Desenvolvedor Full Stack e Analista de Dados', 'out'],
-    ['$ ls stack/', 'cmd'], ['HTML  CSS  JavaScript  TypeScript  Node  SQL  Python', 'out'], ['$ echo $STATUS', 'cmd'], ['aberto a novas oportunidades', 'out']];
+/* ===== terminal (re-desenhado quando o idioma muda) ===== */
+let termId = 0;
+async function desenharTerminal(animar) {
+    const id = ++termId, T = $('#term'), cur = el('span', 'cursor'), sleep = ms => new Promise(r => setTimeout(r, ms));
+    if (!T.dataset.pt) T.dataset.pt = T.getAttribute('aria-label');
+    T.setAttribute('aria-label', tr('term_aria', T.dataset.pt)); T.replaceChildren();
+    const anima = animar && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const linhas = [['$ whoami', 'cmd'], ['max ferreira da silva', 'out'], ['$ cat ' + tr('t_arq', 'funcao.txt'), 'cmd'],
+    [tr('papel', 'Desenvolvedor Full Stack e Analista de Dados'), 'out'], ['$ ls stack/', 'cmd'],
+    ['HTML  CSS  JavaScript  TypeScript  Node  SQL  Python', 'out'], ['$ echo $STATUS', 'cmd'], [tr('aberto_min', 'aberto a novas oportunidades'), 'out']];
     for (const [t, c] of linhas) {
+        if (id !== termId) return;
         const d = el('div', c), tn = document.createTextNode(''); d.append(tn, cur); T.append(d);
-        if (c === 'cmd' && !reduz) { for (const ch of t) { tn.data += ch; await sleep(32); } await sleep(160); } else tn.data = t;
+        if (c === 'cmd' && anima) { for (const ch of t) { if (id !== termId) return; tn.data += ch; await sleep(32); } await sleep(160); } else tn.data = t;
     }
-})();
+}
 
 /* ===== foto de perfil: Supabase Storage, depois foto.jpg, depois iniciais ===== */
 const fotoImg = $('#fotoImg'), fotoIni = $('#fotoIni');
@@ -114,13 +119,13 @@ function cartao(p, temCodigo) {
     const c = el('article', 'cartao vidro');
     const tags = el('ul', 'tags'); (p.tecnologias || []).forEach(t => tags.append(el('li', null, t)));
     const acoes = el('div', 'acoes'), u = seguro(p.url_online);
-    if (u) { const a = el('a', 'btn', 'Abrir projeto'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; acoes.append(a); }
+    if (u) { const a = el('a', 'btn', tr('abrir_projeto', 'Abrir projeto')); a.href = u; a.target = '_blank'; a.rel = 'noopener'; acoes.append(a); }
     if (temCodigo) {
-        const b = el('button', 'btn pri', 'Ver código'); b.type = 'button';
+        const b = el('button', 'btn pri', tr('ver_codigo', 'Ver código')); b.type = 'button';
         b.onclick = async () => {
             b.disabled = true;
             try { const r = await sb.from('projetos_codigo').select('arquivos').eq('slug', p.slug).single(); if (r.error) throw r.error; abrirCodigo(p.titulo, r.data.arquivos); }
-            catch (e) { b.textContent = 'Código indisponível'; }
+            catch (e) { b.textContent = tr('codigo_indisp', 'Código indisponível'); }
             b.disabled = false;
         };
         acoes.append(b);
@@ -141,11 +146,13 @@ function cartao(p, temCodigo) {
         };
         acoes.append(bt, inp);
     }
-    c.append(el('h3', null, p.titulo), el('p', 'desc', p.descricao), tags, acoes);
+    c.append(el('h3', null, p.titulo), el('p', 'desc', descProj(p)), tags, acoes);
     return c;
 }
+let COM = new Set();
+function renderCartoes() { $('#cartoes').replaceChildren(...PROJ.map(p => cartao(p, COM.has(p.slug)))); }
 async function carregarProjetos(selecionar) {
-    const com = new Set();
+    const com = COM = new Set();
     if (sb) {
         try {
             const a = await sb.from('projetos').select('*').order('ordem');
@@ -154,7 +161,7 @@ async function carregarProjetos(selecionar) {
             (b.data || []).forEach(x => com.add(x.slug));
         } catch (e) { /* mantém a lista padrão */ }
     }
-    $('#cartoes').replaceChildren(...PROJ.map(p => cartao(p, com.has(p.slug))));
+    renderCartoes();
     $('#admProj').replaceChildren(...PROJ.map(p => { const o = el('option', null, p.titulo); o.value = p.slug; return o; }));
     if (selecionar) $('#admProj').value = selecionar;
 }
@@ -171,7 +178,7 @@ function cardCurso(c) {
     const d = el('div', 'vidro dinamico');
     d.append(el('h3', null, c.titulo), el('p', 'sub', [c.instituicao, c.detalhe].filter(Boolean).join(', ')));
     const u = seguro(c.url);
-    if (u) { const a = el('a', null, 'Ver certificado'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; d.append(a); }
+    if (u) { const a = el('a', null, tr('ver_cert', 'Ver certificado')); a.dataset.i18n = 'ver_cert'; a.dataset.pt = 'Ver certificado'; a.href = u; a.target = '_blank'; a.rel = 'noopener'; d.append(a); }
     return d;
 }
 async function carregarCursos() {
@@ -297,12 +304,12 @@ $('#pAdd').onclick = async () => {
     try {
         await semearPadroes();
         const r = await sb.from('projetos').upsert({
-            slug, titulo, descricao: $('#pDesc').value.trim(),
+            slug, titulo, descricao: $('#pDesc').value.trim(), ...($('#pDescEn').value.trim() ? { descricao_en: $('#pDescEn').value.trim() } : {}),
             tecnologias: $('#pTec').value.split(',').map(s => s.trim()).filter(Boolean),
             url_online: $('#pUrl').value.trim() || null, ordem: Math.max(0, ...PROJ.map(p => p.ordem || 0)) + 1
         });
         if (r.error) throw r.error;
-        ['#pTitulo', '#pDesc', '#pTec', '#pUrl'].forEach(s => $(s).value = '');
+        ['#pTitulo', '#pDesc', '#pDescEn', '#pTec', '#pUrl'].forEach(s => $(s).value = '');
         m.textContent = 'Projeto criado. Escolha-o abaixo e anexe o .zip.'; await carregarProjetos(slug);
     } catch (e) { m.textContent = 'Não foi possível criar: ' + erroAmigavel(e); }
 };
@@ -347,7 +354,7 @@ async function registrarVisita(nome) {
     const origem = (p.get('origem') || p.get('utm_source') || document.referrer || 'direto').slice(0, 300);
     try {
         await sb.from('visitas').insert({
-            nome: nome || null, aparelho: aparelho(), idioma: navigator.language, tela: screen.width + 'x' + screen.height,
+            nome: nome || null, aparelho: aparelho(), idioma: (IDIOMA + ' (' + navigator.language + ')').slice(0, 20), tela: screen.width + 'x' + screen.height,
             fuso: Intl.DateTimeFormat().resolvedOptions().timeZone, origem
         });
     } catch (e) { /* o registro nunca atrapalha a visita */ }
@@ -411,5 +418,9 @@ $('#btnSair').onclick = async () => { if (sb) await sb.auth.signOut(); sessionSt
     if (modo === 'visitante') liberarPagina('visitante');
     else if (modo === 'adm' && sb) { const { data } = await sb.auth.getSession(); if (data.session) liberarPagina('adm'); }
 })();
+
+document.addEventListener('idioma', e => { renderCartoes(); desenharTerminal(e.detail.inicial); });
+document.querySelectorAll('[data-idioma]').forEach(b => { b.onclick = () => aplicarIdioma(b.dataset.idioma); });
+aplicarIdioma(idiomaInicial(), true);
 
 carregarProjetos().then(carregarCursos);
