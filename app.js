@@ -4,7 +4,7 @@ const el = (t, c, x) => { const e = document.createElement(t); if (c) e.classNam
 const seguro = u => /^https?:\/\//i.test(u || '') ? u : null;
 const BUCKET = 'portfolio';
 const sb = (CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY && window.supabase)
-    ? window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY) : null;
+    ? window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY, { global: { fetch: (u, o) => fetch(u, { ...o, cache: 'no-store' }) } }) : null;
 const urlPublica = caminho => sb.storage.from(BUCKET).getPublicUrl(caminho).data.publicUrl;
 
 /* ===== tema de cores ===== */
@@ -158,6 +158,9 @@ async function carregarProjetos(selecionar) {
     if (sb) {
         try {
             const a = await sb.from('projetos').select('*').order('ordem');
+            const n = (a.data || []).length;
+            $('#pInfo').textContent = a.error ? 'Não consegui ler a tabela projetos: ' + erroAmigavel(a.error) + ' Mostrando só os projetos iniciais.'
+                : 'No banco há ' + n + ' projeto(s)' + (n ? ': ' + a.data.map(x => x.slug).join(', ') : '. A lista inicial está sendo exibida') + '.';
             if (a.data && a.data.length) { PROJ = a.data; PROJ_NO_BANCO = true; } else if (a.data && PROJ_NO_BANCO) PROJ = [];
             const b = await sb.from('projetos_codigo').select('slug');
             (b.data || []).forEach(x => com.add(x.slug));
