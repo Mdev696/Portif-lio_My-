@@ -370,29 +370,36 @@
                         <label for="cArq">Ou anexe o certificado (imagem ou PDF)</label><input id="cArq" type="file"
                             accept="image/*,application/pdf">
                         <div class="linhabtn"><button class="btn pri" id="cAdd" type="button" disabled>Adicionar
-                                curso</button></div>
+                                curso</button><button class="btn" id="cCancel" type="button" hidden>Cancelar
+                                edição</button></div>
                         <p class="msg" id="cMsg"></p>
                         <div id="admCursos" class="lista"></div>
                     </div>
 
                     <div class="bloco">
                         <h3>4. Projetos e código</h3>
-                        <p class="sub">Você também pode anexar o .zip direto no card do projeto, na seção Projetos. Para
-                            criar um projeto novo, preencha abaixo. Depois anexe o .zip (baixado do GitHub ou a pasta do
-                            VS Code compactada). Chaves, URLs do Supabase e endereços de hospedagem são ocultados no seu
-                            navegador, antes de qualquer salvamento.</p>
-                        <label for="pTitulo">Novo projeto: nome</label><input id="pTitulo" type="text">
-                        <label for="pDesc">Descrição</label><input id="pDesc" type="text">
-                        <label for="pDescEn">Descrição em inglês (opcional, para visitantes de fora)</label><input
-                            id="pDescEn" type="text">
-                        <label for="pTec">Tecnologias (separadas por vírgula)</label><input id="pTec" type="text"
-                            placeholder="HTML, CSS, JavaScript, Supabase">
-                        <label for="pUrl">Link do projeto online (opcional)</label><input id="pUrl" type="url"
-                            placeholder="https://">
-                        <div class="linhabtn"><button class="btn" id="pAdd" type="button" disabled>Criar
-                                projeto</button></div>
-                        <p class="msg" id="pMsg"></p>
-                        <label for="admProj">Projeto que receberá o código</label><select id="admProj"></select>
+                        <p class="sub">Escolha "Novo projeto" para dar o nome que quiser, ou escolha um projeto da lista
+                            para editar o nome, a descrição, as tecnologias e o link, ou para removê-lo. Para o código,
+                            anexe o .zip (baixado do GitHub ou a pasta do VS Code compactada). Chaves, URLs do Supabase
+                            e endereços de hospedagem são ocultados no seu navegador, antes de qualquer salvamento. Você
+                            também pode anexar direto no card, na seção Projetos.</p>
+                        <label for="admProj">Projeto</label><select id="admProj"></select>
+                        <div id="admNovoBox">
+                            <label for="pTitulo">Nome do projeto</label><input id="pTitulo" type="text"
+                                placeholder="Ex.: Controle de Estoque">
+                            <label for="pDesc">Descrição</label><input id="pDesc" type="text">
+                            <label for="pDescEn">Descrição em inglês (opcional, para visitantes de fora)</label><input
+                                id="pDescEn" type="text">
+                            <label for="pTec">Tecnologias (separadas por vírgula)</label><input id="pTec" type="text"
+                                placeholder="HTML, CSS, JavaScript, Supabase">
+                            <label for="pUrl">Link do projeto online (opcional)</label><input id="pUrl" type="url"
+                                placeholder="https://">
+                            <div class="linhabtn"><button class="btn" id="pAdd" type="button" disabled>Criar projeto sem
+                                    código</button><button class="btn pri" id="pSalvarEd" type="button" hidden>Salvar
+                                    alterações</button><button class="btn" id="pRemover" type="button" hidden>Remover
+                                    projeto</button></div>
+                            <p class="msg" id="pMsg"></p>
+                        </div>
                         <label for="admArq">Arquivo .zip</label><input id="admArq" type="file"
                             accept=".zip,application/zip">
                         <div class="linhabtn">

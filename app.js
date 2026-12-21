@@ -144,7 +144,9 @@ function cartao(p, temCodigo) {
             } catch (e) { m.textContent = p.titulo + ': não foi possível salvar. ' + erroAmigavel(e); }
             inp.value = '';
         };
-        acoes.append(bt, inp);
+        const ed = el('button', 'btn', 'Editar'); ed.type = 'button';
+        ed.onclick = () => { $('#admProj').value = p.slug; modoProjeto(true); $('#admin').scrollIntoView(); };
+        acoes.append(bt, inp, ed);
     }
     c.append(el('h3', null, p.titulo), el('p', 'desc', descProj(p)), tags, acoes);
     return c;
@@ -156,14 +158,17 @@ async function carregarProjetos(selecionar) {
     if (sb) {
         try {
             const a = await sb.from('projetos').select('*').order('ordem');
-            if (a.data && a.data.length) { PROJ = a.data; PROJ_NO_BANCO = true; }
+            if (a.data && a.data.length) { PROJ = a.data; PROJ_NO_BANCO = true; } else if (a.data && PROJ_NO_BANCO) PROJ = [];
             const b = await sb.from('projetos_codigo').select('slug');
             (b.data || []).forEach(x => com.add(x.slug));
         } catch (e) { /* mantém a lista padrão */ }
     }
     renderCartoes();
-    $('#admProj').replaceChildren(...PROJ.map(p => { const o = el('option', null, p.titulo); o.value = p.slug; return o; }));
-    if (selecionar) $('#admProj').value = selecionar;
+    const atual = $('#admProj').value;
+    const novo = el('option', null, '+ Novo projeto (digite o nome)'); novo.value = '__novo__';
+    $('#admProj').replaceChildren(novo, ...PROJ.map(p => { const o = el('option', null, p.titulo); o.value = p.slug; return o; }));
+    $('#admProj').value = selecionar || (PROJ.some(p => p.slug === atual) ? atual : '__novo__');
+    modoProjeto(!!selecionar || $('#admProj').value !== atual);
 }
 /* Antes da primeira gravação, copia os 4 projetos iniciais para o banco, para que nenhum suma da lista. */
 async function semearPadroes() {
@@ -173,7 +178,11 @@ async function semearPadroes() {
 }
 
 /* ===== cursos e certificações ===== */
-let CURSOS = [];
+let CURSOS = [], cursoEdit = null;
+function fimEdicaoCurso() {
+    cursoEdit = null;['#cTitulo', '#cInst', '#cDet', '#cLink', '#cArq'].forEach(s => $(s).value = '');
+    $('#cAdd').textContent = 'Adicionar curso'; $('#cCancel').hidden = true;
+}
 function cardCurso(c) {
     const d = el('div', 'vidro dinamico');
     d.append(el('h3', null, c.titulo), el('p', 'sub', [c.instituicao, c.detalhe].filter(Boolean).join(', ')));
@@ -187,8 +196,13 @@ async function carregarCursos() {
     document.querySelectorAll('#certs .dinamico').forEach(n => n.remove());
     $('#certs').prepend(...CURSOS.map(cardCurso));
     $('#admCursos').replaceChildren(...CURSOS.map(c => {
-        const r = el('div', 'item'), b = el('button', 'btn', 'Remover'); b.type = 'button';
-        r.append(el('span', null, c.titulo), b);
+        const r = el('div', 'item'), b = el('button', 'btn', 'Remover'), ed = el('button', 'btn', 'Editar'), bs = el('div', 'acoes'); b.type = 'button'; ed.type = 'button';
+        ed.onclick = () => {
+            cursoEdit = c.id; $('#cTitulo').value = c.titulo || ''; $('#cInst').value = c.instituicao || ''; $('#cDet').value = c.detalhe || ''; $('#cLink').value = c.url || ''; $('#cArq').value = '';
+            $('#cAdd').textContent = 'Salvar alterações'; $('#cCancel').hidden = false;
+            $('#cMsg').textContent = 'Editando: ' + c.titulo + '. Anexe um arquivo só se quiser trocar o certificado.'; $('#cTitulo').scrollIntoView();
+        };
+        bs.append(ed, b); r.append(el('span', null, c.titulo), bs);
         b.onclick = async () => {
             if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = 'Confirmar remoção'; return; }
             const d = await sb.from('cursos').delete().eq('id', c.id).select();
@@ -275,6 +289,7 @@ $('#admFotoSalvar').onclick = async () => {
 };
 
 /* cursos */
+$('#cCancel').onclick = () => { fimEdicaoCurso(); $('#cMsg').textContent = ''; };
 $('#cAdd').onclick = async () => {
     const m = $('#cMsg'), titulo = $('#cTitulo').value.trim();
     if (!titulo) { m.textContent = 'Informe o nome do curso.'; return; }
@@ -288,30 +303,81 @@ $('#cAdd').onclick = async () => {
             const up = await sb.storage.from(BUCKET).upload(nome, f, { contentType: f.type || undefined }); if (up.error) throw up.error;
             url = urlPublica(nome);
         }
-        const r = await sb.from('cursos').insert({ titulo, instituicao: $('#cInst').value.trim() || null, detalhe: $('#cDet').value.trim() || null, url });
+        const linha = { titulo, instituicao: $('#cInst').value.trim() || null, detalhe: $('#cDet').value.trim() || null, url };
+        let r;
+        if (cursoEdit) {
+            r = await sb.from('cursos').update(linha).eq('id', cursoEdit).select();
+            if (!r.error && (!r.data || !r.data.length)) throw new Error('sem permissão de edição. Confira o e-mail do ADM.');
+        } else r = await sb.from('cursos').insert(linha);
         if (r.error) throw r.error;
-        ['#cTitulo', '#cInst', '#cDet', '#cLink', '#cArq'].forEach(s => $(s).value = '');
-        m.textContent = 'Curso adicionado.'; carregarCursos();
+        const editou = !!cursoEdit; fimEdicaoCurso();
+        m.textContent = editou ? 'Alterações salvas.' : 'Curso adicionado.'; carregarCursos();
     } catch (e) { m.textContent = 'Não foi possível salvar: ' + erroAmigavel(e); }
 };
 
 /* projetos: novo projeto, ler zip, salvar código */
 const slugDe = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-$('#pAdd').onclick = async () => {
-    const m = $('#pMsg'), titulo = $('#pTitulo').value.trim(), slug = slugDe(titulo);
-    if (!slug) { m.textContent = 'Informe o nome do projeto.'; return; }
-    m.textContent = 'Criando...';
+/* cria o projeto com o nome digitado e devolve o identificador; recusa nomes que já existem */
+async function criarProjeto() {
+    const titulo = $('#pTitulo').value.trim(), slug = slugDe(titulo);
+    if (!slug) throw new Error('Informe o nome do projeto.');
+    if (PROJ.some(p => p.slug === slug)) throw new Error('Já existe um projeto com esse nome. Escolha-o na lista ou use outro nome.');
+    await semearPadroes();
+    const linha = {
+        slug, titulo, descricao: $('#pDesc').value.trim(), ...($('#pDescEn').value.trim() ? { descricao_en: $('#pDescEn').value.trim() } : {}),
+        tecnologias: $('#pTec').value.split(',').map(s => s.trim()).filter(Boolean),
+        url_online: $('#pUrl').value.trim() || null, ordem: Math.max(0, ...PROJ.map(p => p.ordem || 0)) + 1
+    };
+    const r = await sb.from('projetos').upsert(linha); if (r.error) throw r.error;
+    PROJ.push(linha);
+    ['#pTitulo', '#pDesc', '#pDescEn', '#pTec', '#pUrl'].forEach(s => $(s).value = '');
+    return slug;
+}
+function modoProjeto(preencher) {
+    const slug = $('#admProj').value, novo = slug === '__novo__', p = PROJ.find(x => x.slug === slug);
+    $('#pAdd').hidden = !novo; $('#pSalvarEd').hidden = novo; $('#pRemover').hidden = novo;
+    $('#pRemover').textContent = 'Remover projeto'; delete $('#pRemover').dataset.ok;
+    if (!preencher) return;
+    $('#pMsg').textContent = '';
+    if (novo) ['#pTitulo', '#pDesc', '#pDescEn', '#pTec', '#pUrl'].forEach(s => $(s).value = '');
+    else if (p) {
+        $('#pTitulo').value = p.titulo || ''; $('#pDesc').value = p.descricao || ''; $('#pDescEn').value = p.descricao_en || '';
+        $('#pTec').value = (p.tecnologias || []).join(', '); $('#pUrl').value = p.url_online || '';
+    }
+}
+$('#admProj').onchange = () => modoProjeto(true);
+$('#pSalvarEd').onclick = async () => {
+    const m = $('#pMsg'), slug = $('#admProj').value, titulo = $('#pTitulo').value.trim(), p = PROJ.find(x => x.slug === slug);
+    if (!p) return;
+    if (!titulo) { m.textContent = 'Informe o nome do projeto.'; return; }
+    m.textContent = 'Salvando...';
     try {
         await semearPadroes();
-        const r = await sb.from('projetos').upsert({
-            slug, titulo, descricao: $('#pDesc').value.trim(), ...($('#pDescEn').value.trim() ? { descricao_en: $('#pDescEn').value.trim() } : {}),
-            tecnologias: $('#pTec').value.split(',').map(s => s.trim()).filter(Boolean),
-            url_online: $('#pUrl').value.trim() || null, ordem: Math.max(0, ...PROJ.map(p => p.ordem || 0)) + 1
-        });
+        const en = $('#pDescEn').value.trim();
+        const r = await sb.from('projetos').update({
+            titulo, descricao: $('#pDesc').value.trim(), ...((en || p.descricao_en) ? { descricao_en: en || null } : {}),
+            tecnologias: $('#pTec').value.split(',').map(s => s.trim()).filter(Boolean), url_online: $('#pUrl').value.trim() || null
+        }).eq('slug', slug).select();
         if (r.error) throw r.error;
-        ['#pTitulo', '#pDesc', '#pDescEn', '#pTec', '#pUrl'].forEach(s => $(s).value = '');
-        m.textContent = 'Projeto criado. Escolha-o abaixo e anexe o .zip.'; await carregarProjetos(slug);
-    } catch (e) { m.textContent = 'Não foi possível criar: ' + erroAmigavel(e); }
+        if (!r.data || !r.data.length) throw new Error('sem permissão de edição. Confira o e-mail do ADM.');
+        await carregarProjetos(slug); $('#pMsg').textContent = 'Alterações salvas.';
+    } catch (e) { m.textContent = 'Não foi possível salvar: ' + erroAmigavel(e); }
+};
+$('#pRemover').onclick = async () => {
+    const b = $('#pRemover'), m = $('#pMsg'), slug = $('#admProj').value;
+    if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = 'Confirmar remoção (apaga também o código)'; return; }
+    try {
+        await semearPadroes();
+        const r = await sb.from('projetos').delete().eq('slug', slug).select();
+        if (r.error) throw r.error;
+        if (!r.data || !r.data.length) throw new Error('sem permissão de edição. Confira o e-mail do ADM.');
+        await carregarProjetos(); $('#pMsg').textContent = 'Projeto removido.';
+    } catch (e) { b.textContent = 'Remover projeto'; delete b.dataset.ok; m.textContent = 'Não foi possível remover: ' + erroAmigavel(e); }
+};
+$('#pAdd').onclick = async () => {
+    const m = $('#pMsg'); m.textContent = 'Criando...';
+    try { const slug = await criarProjeto(); m.textContent = 'Projeto criado. Ele já aparece em Projetos; anexe o .zip quando quiser.'; await carregarProjetos(slug); }
+    catch (e) { m.textContent = 'Não foi possível criar: ' + erroAmigavel(e); }
 };
 $('#admLer').onclick = async () => {
     const f = $('#admArq').files[0], m = $('#admResumo');
@@ -319,6 +385,8 @@ $('#admLer').onclick = async () => {
     m.textContent = 'Lendo o zip...';
     try {
         zipLido = await lerZip(f);
+        if ($('#admProj').value === '__novo__' && !$('#pTitulo').value.trim())
+            $('#pTitulo').value = f.name.replace(/\.zip$/i, '').replace(/[-_](main|master)$/i, '').replace(/[-_]+/g, ' ').trim();
         m.textContent = zipLido.arquivos.length + ' arquivos de código lidos (' + Math.round(zipLido.tamanho / 1024) + ' KB)\n' +
             zipLido.ocultos + ' trechos sensíveis ocultados (chaves, URLs do Supabase, hospedagem)\n' +
             zipLido.ignorados + ' arquivos ignorados (.env, node_modules, imagens, configs de hospedagem etc.)' + (zipLido.exemplos.length ? ', por exemplo: ' + zipLido.exemplos.join(', ') : '') + (zipLido.arquivos.length ? '' : '\nNenhum arquivo de código foi reconhecido neste zip.') +
@@ -329,13 +397,16 @@ $('#admLer').onclick = async () => {
 };
 $('#admPrev').onclick = () => { if (zipLido) abrirCodigo('Pré-visualização', zipLido.arquivos); };
 $('#admSalvar').onclick = async () => {
-    const p = PROJ.find(x => x.slug === $('#admProj').value), m = $('#admResumo');
-    if (!p || !zipLido || !sb) return;
+    const m = $('#admResumo'); if (!zipLido || !sb) return;
     m.textContent = 'Salvando...';
     try {
+        if (!zipLido.arquivos.length) throw new Error('Nenhum arquivo de código reconhecido no zip.');
+        let slug = $('#admProj').value;
+        if (slug === '__novo__') slug = await criarProjeto();
+        const p = PROJ.find(x => x.slug === slug);
         await salvarCodigo(p, zipLido);
         m.textContent = 'Salvo: ' + zipLido.arquivos.length + ' arquivos em "' + p.titulo + '". Role até a seção Projetos: o botão "Ver código" está no card.';
-        carregarProjetos(p.slug);
+        await carregarProjetos(slug);
     } catch (e) { m.textContent = 'Não foi possível salvar: ' + erroAmigavel(e); }
 };
 $('#admArq').onchange = () => $('#admLer').click();
